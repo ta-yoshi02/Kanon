@@ -28,5 +28,10 @@
    "./examples/for_FIFA_layout/ternary_tree.js",
    "./examples/for_FIFA_layout/Adjacencey_Matrix.js",
    "./examples/for_FIFA_layout/doubly_linked_list_simple.js",
-   "./examples/for_FIFA_layout/tree_having_list2.js"
+   "./examples/for_FIFA_layout/tree_having_list2.js",
+   "./examples/mold/append.js",
+   "./examples/mold/prepend.js",
+   "./examples/mold/setAt.js",
+   "./examples/mold/popBack.js",
+   "./examples/mold/insert.js"
 ]
