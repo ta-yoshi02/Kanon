@@ -1606,7 +1606,7 @@ __$__.Testize = {
     // ==================================================================================
 
 
-    matching(actualGraph, expectedGraph, returnObjectID = undefined, idMapping = undefined) {
+    matching(actualGraph, expectedGraph, returnObjectID = undefined) {
         let objectDuplication_actual = __$__.Testize.constructObjectForTraverse(actualGraph.nodes, actualGraph.edges, returnObjectID);
 
         let objectDuplication_expected = __$__.Testize.constructObjectForTraverse(expectedGraph.nodes, expectedGraph.edges);
@@ -1618,7 +1618,7 @@ __$__.Testize = {
             let obj_expected = objectDuplication_expected[variableName];
 
             if (obj_expected) {
-                let result = __$__.Testize.traverseSimultaneously(obj_actual, obj_expected, idMapping);
+                let result = __$__.Testize.traverseSimultaneously(obj_actual, obj_expected);
 
                 if (!result) return false;
 
@@ -2146,12 +2146,11 @@ __$__.Testize = {
     },
 
 
-    traverseSimultaneously(obj_actual, obj_expected, idMapping = undefined) {
+    traverseSimultaneously(obj_actual, obj_expected) {
         let info_actual = obj_actual.__info;
         let info_expected = obj_expected.__info;
 
         if (info_expected.id.slice(0, 6) === '__temp') {
-            if (idMapping) idMapping[info_expected.id] = info_actual.id;
             info_expected.id = info_actual.id;
         } else if (__$__.Testize.isRuntimeScopedId(info_expected.id)) {
             // Runtime scoped IDs are unstable across re-synthesis; compare by structure instead.
@@ -2179,7 +2178,7 @@ __$__.Testize = {
                     let nextObj_expected = obj_expected[prop];
                     if (!nextObj_expected) return false;
 
-                    let result = __$__.Testize.traverseSimultaneously(nextObj_actual, nextObj_expected, idMapping);
+                    let result = __$__.Testize.traverseSimultaneously(nextObj_actual, nextObj_expected);
 
                     return result;
                 });
