@@ -6,6 +6,7 @@ const defaultOptions = {
     maxCost: 20,
     timeoutMs: 2000,
     searchSizeFactor: 3
+    // recursiveArgCostMode: "standard"
 };
 
 const cloneResponse = (response) => JSON.parse(JSON.stringify(response));
@@ -30,7 +31,10 @@ export const completeBrowserSynthesis = async (artifacts, options = {}, request)
         quiet: true,
         maxCost: options.maxCost ?? defaultOptions.maxCost,
         timeoutMs: options.timeoutMs ?? defaultOptions.timeoutMs,
-        searchSizeFactor: options.searchSizeFactor ?? defaultOptions.searchSizeFactor
+        searchSizeFactor: options.searchSizeFactor ?? defaultOptions.searchSizeFactor,
+        ...(options.recursiveArgCostMode !== undefined
+            ? { recursiveArgCostMode: options.recursiveArgCostMode }
+            : {})
     });
     applyRefsynTaskOutcomes(response, outcomes);
     const result = await validateInWorker({ request, response, taskNames: tasks.map(task => task.name) });
