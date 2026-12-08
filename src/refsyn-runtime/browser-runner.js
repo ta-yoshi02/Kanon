@@ -4,7 +4,7 @@ import { applyRefsynTaskOutcomes, runRefsynTasks } from "@refsyn/escher-adapter"
 
 const defaultOptions = {
     maxCost: 20,
-    timeoutMs: 2000,
+    timeoutMs: 4000,
     searchSizeFactor: 3
     // recursiveArgCostMode: "standard"
 };
