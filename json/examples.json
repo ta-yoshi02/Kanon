@@ -32,7 +32,7 @@
    "./examples/mold/mold_dll_removeAt.js",
    "./examples/mold/mold_tree_graftLeftmost.js",
    "./examples/mold/mold_dll_popBack.js",
-   "./examples/mold/mold_ptree_insertLeftmost.js",
+   "./examples/mold/mold_uf_union.js",
    "./examples/mold/mold_dll_append.js",
    "./examples/mold/mold_dll_prepend.js",
    "./examples/mold/mold_tree_rotateLeft.js",
